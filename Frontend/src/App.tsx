@@ -8,7 +8,7 @@ import DashboardPage from './pages/DashboardPage';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <Navbar />
         <main className="container mx-auto py-8">
           <Routes>

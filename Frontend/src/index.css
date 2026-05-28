@@ -1,3 +1,294 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@config "../tailwind.config.js";
+
+/* FUENTE */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #111827;
+
+  background: linear-gradient(
+    135deg,
+    #fff5f5 0%,
+    #fee2e2 50%,
+    #fef2f2 100%
+  );
+
+  min-height: 100vh;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TITULOS */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+
+/* CARDS */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(220, 38, 38, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 20px 40px rgba(220, 38, 38, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* BOTON PRINCIPAL */
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    #dc2626,
+    #ef4444
+  );
+
+  color: white;
+
+  padding: 0.75rem 1.5rem;
+
+  border-radius: 16px;
+
+  font-weight: 600;
+
+  border: none;
+
+  transition: all 0.25s ease;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 20px rgba(220, 38, 38, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #b91c1c,
+    #dc2626
+  );
+
+  transform: translateY(-1px) scale(1.01);
+
+  box-shadow:
+    0 15px 30px rgba(220, 38, 38, 0.35);
+}
+
+/* BOTON SECUNDARIO */
+.btn-secondary {
+  background: rgba(255,255,255,0.7);
+
+  border: 1px solid #fecaca;
+
+  color: #7f1d1d;
+
+  padding: 0.75rem 1.5rem;
+
+  border-radius: 16px;
+
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: white;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 20px rgba(220,38,38,0.08);
+}
+
+/* INPUTS */
+input,
+select {
+  background: rgba(255,255,255,0.85);
+
+  border: 1px solid #fecaca;
+
+  border-radius: 14px;
+
+  padding: 0.7rem 1rem;
+
+  transition: all 0.2s ease;
+
+  color: #111827;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+
+  border-color: #dc2626;
+
+  box-shadow:
+    0 0 0 4px rgba(220,38,38,0.15);
+}
+
+/* LINKS */
+.nav-link {
+  color: #7f1d1d;
+
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #dc2626;
+}
+
+.nav-link::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -4px;
+
+  width: 0%;
+  height: 2px;
+
+  background: #dc2626;
+
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* TABLAS */
+table {
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+thead tr {
+  background: transparent;
+}
+
+thead th {
+  color: #991b1b;
+}
+
+tbody tr {
+  background: rgba(255,255,255,0.7);
+
+  backdrop-filter: blur(10px);
+
+  transition: all 0.2s ease;
+
+  border-radius: 18px;
+}
+
+tbody tr:hover {
+  transform: scale(1.01);
+
+  background: white;
+
+  box-shadow:
+    0 5px 20px rgba(220,38,38,0.08);
+}
+
+/* STATS */
+.stat-card {
+  background: rgba(255,255,255,0.75);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 24px;
+
+  padding: 1.5rem;
+
+  border: 1px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+    0 10px 30px rgba(220,38,38,0.08);
+
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 20px 40px rgba(220,38,38,0.12);
+}
+
+/* BADGES */
+.badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+
+  padding: 0.35rem 0.8rem;
+
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* SCROLL */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fca5a5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+}
+
+/* ANIMACIONES */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

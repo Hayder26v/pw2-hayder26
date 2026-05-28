@@ -2,14 +2,16 @@ import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   return (
-    <nav className="bg-blue-600 text-white p-4 shadow-md">
-      <div className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="text-xl font-bold">Screen Time Tracker</Link>
-        <div className="space-x-4">
-          <Link to="/" className="hover:text-blue-200">Home</Link>
-          <Link to="/users" className="hover:text-blue-200">Users</Link>
-          <Link to="/usage" className="hover:text-blue-200">Usage</Link>
-          <Link to="/dashboard" className="hover:text-blue-200">Dashboard</Link>
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-white/20 shadow-sm">
+      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <Link to="/" className="text-2xl font-black bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent tracking-tighter">
+          SCREEN<span className="text-secondary-800">TIME</span>
+        </Link>
+        <div className="flex items-center space-x-8">
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/users" className="nav-link">Users</Link>
+          <Link to="/usage" className="nav-link">Usage</Link>
+          <Link to="/dashboard" className="nav-link">Dashboard</Link>
         </div>
       </div>
     </nav>

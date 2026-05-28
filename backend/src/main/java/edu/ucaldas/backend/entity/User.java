@@ -17,11 +17,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
-    private String username;
+
+    private String firstName;
+
+    private String lastName;
 
     @Column(nullable = false, unique = true)
-    private String email;
+    private String document;
+
+    private String phoneNumber;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

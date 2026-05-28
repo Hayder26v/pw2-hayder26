@@ -9,9 +9,9 @@ interface ApplicationChartProps {
 const ApplicationChart: React.FC<ApplicationChartProps> = ({ records }) => {
   const dataMap = records.reduce((acc, curr) => {
     const totalMinutes = (curr.days * 24 * 60) + (curr.hours * 60) + curr.minutes;
-    acc[curr.application] = (acc[curr.application] || 0) + totalMinutes;
+    acc[curr.applicationId] = (acc[curr.applicationId] || 0) + totalMinutes;
     return acc;
-  }, {} as Record<string, number>);
+  }, {} as Record<string, number>); 
 
   const data = Object.keys(dataMap).map(name => ({
     name,
@@ -29,7 +29,7 @@ const ApplicationChart: React.FC<ApplicationChartProps> = ({ records }) => {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar dataKey="hours" fill="#3b82f6" />
+          <Bar dataKey="hours" radius={[10,10,0,0]} fill="#2563eb" />
         </BarChart>
       </ResponsiveContainer>
     </div>

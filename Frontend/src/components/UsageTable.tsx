@@ -8,26 +8,47 @@ interface UsageTableProps {
 
 const UsageTable: React.FC<UsageTableProps> = ({ records, onDelete }) => {
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full bg-white border border-gray-200">
+    <div className="overflow-x-auto rounded-xl">
+      <table className="min-w-full divide-y divide-secondary-100">
         <thead>
-          <tr>
-            <th className="py-2 px-4 border-b text-left">User</th>
-            <th className="py-2 px-4 border-b text-left">Application</th>
-            <th className="py-2 px-4 border-b text-left">Time</th>
-            <th className="py-2 px-4 border-b text-left">Period</th>
-            <th className="py-2 px-4 border-b text-left">Actions</th>
+          <tr className="bg-secondary-50/50">
+            <th className="py-4 px-6 text-left text-xs font-bold text-secondary-500 uppercase tracking-wider">User</th>
+            <th className="py-4 px-6 text-left text-xs font-bold text-secondary-500 uppercase tracking-wider">Application</th>
+            <th className="py-4 px-6 text-left text-xs font-bold text-secondary-500 uppercase tracking-wider">Time</th>
+            <th className="py-4 px-6 text-left text-xs font-bold text-secondary-500 uppercase tracking-wider">Period</th>
+            <th className="py-4 px-6 text-right text-xs font-bold text-secondary-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-secondary-50">
           {records.map((record) => (
-            <tr key={record.id} className="hover:bg-gray-50">
-              <td className="py-2 px-4 border-b">{record.user ? `${record.user.firstName} ${record.user.lastName}` : record.userId}</td>
-              <td className="py-2 px-4 border-b">{record.application}</td>
-              <td className="py-2 px-4 border-b">{record.days}d {record.hours}h {record.minutes}m</td>
-              <td className="py-2 px-4 border-b">{record.usagePeriod}</td>
-              <td className="py-2 px-4 border-b">
-                <button onClick={() => record.id && onDelete(record.id)} className="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded text-xs">
+            <tr key={record.id} className="hover:bg-primary-50/30 transition-colors">
+              <td className="py-4 px-6">
+                <div className="font-bold text-secondary-900">
+                  {record.user ? `${record.user.firstName} ${record.user.lastName}` : record.userId}
+                </div>
+              </td>
+              <td className="py-4 px-6">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                  {record.applicationId}
+                </span>
+              </td>
+              <td className="py-4 px-6 text-secondary-600 text-sm font-medium">
+                {record.days > 0 && `${record.days}d `}{record.hours}h {record.minutes}m
+              </td>
+              <td className="py-4 px-6">
+                <span className={`text-xs font-bold px-2 py-1 rounded ${
+                  record.usagePeriod === 'Morning' ? 'bg-emerald-50 text-emerald-700' : 
+                  record.usagePeriod === 'Afternoon' ? 'bg-violet-50 text-violet-700' : 
+                  'bg-blue-50 text-blue-700'
+                }`}>
+                  {record.usagePeriod}
+                </span>
+              </td>
+              <td className="py-4 px-6 text-right">
+                <button 
+                  onClick={() => record.id && onDelete(record.id)} 
+                  className="text-red-500 hover:text-red-700 font-bold text-xs uppercase tracking-widest hover:underline transition-all"
+                >
                   Delete
                 </button>
               </td>

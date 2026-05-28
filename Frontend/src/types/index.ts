@@ -11,7 +11,7 @@ export type UsagePeriod = 'Morning' | 'Afternoon' | 'Night';
 export interface UsageRecord {
   id?: string;
   userId: string;
-  application: string;
+  applicationId: string;
   days: number;
   hours: number;
   minutes: number;

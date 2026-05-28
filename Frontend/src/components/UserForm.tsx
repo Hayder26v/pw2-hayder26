@@ -32,26 +32,29 @@ const UserForm: React.FC<UserFormProps> = ({ onSubmit }) => {
     }
   };
 
+  const inputClasses = "w-full bg-secondary-50 border border-secondary-200 rounded-xl py-2.5 px-4 text-secondary-900 leading-tight focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all";
+  const labelClasses = "block text-secondary-700 text-xs font-bold mb-2 uppercase tracking-wider";
+
   return (
-    <form onSubmit={handleSubmit} className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" noValidate>
-      <div className="mb-4">
-        <label htmlFor="firstName" className="block text-gray-700 text-sm font-bold mb-2">First Name</label>
-        <input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" type="text" required />
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <div>
+        <label htmlFor="firstName" className={labelClasses}>First Name</label>
+        <input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} className={inputClasses} type="text" placeholder="John" required />
       </div>
-      <div className="mb-4">
-        <label htmlFor="lastName" className="block text-gray-700 text-sm font-bold mb-2">Last Name</label>
-        <input id="lastName" name="lastName" value={formData.lastName} onChange={handleChange} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" type="text" required />
+      <div>
+        <label htmlFor="lastName" className={labelClasses}>Last Name</label>
+        <input id="lastName" name="lastName" value={formData.lastName} onChange={handleChange} className={inputClasses} type="text" placeholder="Doe" required />
       </div>
-      <div className="mb-4">
-        <label htmlFor="document" className="block text-gray-700 text-sm font-bold mb-2">Document</label>
-        <input id="document" name="document" value={formData.document} onChange={handleChange} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" type="text" required />
+      <div>
+        <label htmlFor="document" className={labelClasses}>Document</label>
+        <input id="document" name="document" value={formData.document} onChange={handleChange} className={inputClasses} type="text" placeholder="12345678" required />
       </div>
-      <div className="mb-6">
-        <label htmlFor="phoneNumber" className="block text-gray-700 text-sm font-bold mb-2">Phone Number</label>
-        <input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" type="text" required pattern="[0-9]+" />
+      <div>
+        <label htmlFor="phoneNumber" className={labelClasses}>Phone Number</label>
+        <input id="phoneNumber" name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} className={inputClasses} type="text" placeholder="555123456" required pattern="[0-9]+" />
       </div>
-      <div className="flex items-center justify-between">
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+      <div className="pt-2">
+        <button className="btn-primary w-full" type="submit">
           Register User
         </button>
       </div>
